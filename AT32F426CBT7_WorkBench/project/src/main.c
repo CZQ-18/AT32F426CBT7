@@ -26,6 +26,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "at32f422_426_wk_config.h"
+#include "wk_gpio.h"
 #include "wk_system.h"
 
 /* private includes ----------------------------------------------------------*/
@@ -88,6 +89,9 @@ int main(void)
      void wk_delay_ms(uint32_t delay); */
   wk_timebase_init();
 
+  /* init gpio function. */
+  wk_gpio_config();
+
   /* add user code begin 2 */
 
   /* add user code end 2 */
@@ -95,6 +99,21 @@ int main(void)
   while(1)
   {
     /* add user code begin 3 */
+
+    /* LED1(PF6)点亮，其余熄灭 */
+    gpio_bits_set(GPIOF, GPIO_PINS_6);
+    gpio_bits_reset(GPIOF, GPIO_PINS_7 | GPIO_PINS_8);
+    wk_delay_ms(200);
+
+    /* LED2(PF7)点亮，其余熄灭 */
+    gpio_bits_set(GPIOF, GPIO_PINS_7);
+    gpio_bits_reset(GPIOF, GPIO_PINS_6 | GPIO_PINS_8);
+    wk_delay_ms(200);
+
+    /* LED3(PF8)点亮，其余熄灭 */
+    gpio_bits_set(GPIOF, GPIO_PINS_8);
+    gpio_bits_reset(GPIOF, GPIO_PINS_6 | GPIO_PINS_7);
+    wk_delay_ms(200);
 
     /* add user code end 3 */
   }
